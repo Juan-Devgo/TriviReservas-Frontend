@@ -1,1 +1,50 @@
-<p>register works!</p>
+<main class="h-screen flex flex-col items-center justify-center">
+  <div class="flex flex-col">
+    <a routerLink="/home" class="cursor-pointer">
+      <img alt="Trivireservas Logo" src="logo.webp" class="size-25 mx-auto" />
+    </a>
+    <h1 class="max-w mx-auto text-xl">Trivireservas</h1>
+  </div>
+  <form class="flex flex-col gap-4 p-6 bg-white rounded-lg shadow-lg mt-4">
+    <legend class="text-2xl max-w mx-auto">Crea una cuenta</legend>
+    <p>
+      ¿Ya tienes una cuenta?
+      <a routerLink="/login" class="underline text-cyan-600 hover:text-cyan-500 cursor-pointer"
+        >Inicia sesión aquí</a
+      >
+    </p>
+    <p>Ingresa tu correo electrónico para registrarte en esta app</p>
+    <fieldset class="flex flex-col">
+      <input
+        type="text"
+        name="name"
+        placeholder="Nombre"
+        class="placeholder:text-slate-400 rounded-md border border-slate-300 p-2"
+      />
+      <input
+        type="email"
+        name="email"
+        placeholder="Email"
+        class="placeholder:text-slate-400 rounded-md border border-slate-300 p-2 mt-2"
+      />
+      <input
+        type="text"
+        name="password"
+        placeholder="Contraseña"
+        class="placeholder:text-slate-400 rounded-md border border-slate-300 p-2 mt-2"
+      />
+      <input
+        type="text"
+        name="repeatPassword"
+        placeholder="Repetir Contraseña"
+        class="placeholder:text-slate-400 rounded-md border border-slate-300 p-2 mt-2"
+      />
+      <br />
+      <button
+        class="bg-[#a52502] hover:bg-[#d43e15] text-white rounded-lg px-4 py-2 cursor-pointer"
+      >
+        Registrarse
+      </button>
+    </fieldset>
+  </form>
+</main>

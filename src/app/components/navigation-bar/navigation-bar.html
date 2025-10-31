@@ -1,0 +1,26 @@
+<nav>
+  <ul class="flex justify-end p-2 m-1 items-center bg-white rounded-lg shadow-md text-lg gap-2">
+    <li class="mx-4 cursor-pointer">
+      <a routerLink="/home" class="text-gray-700 hover:text-blue-500">Home</a>
+    </li>
+    <li >
+      <button
+        routerLink="/login"
+        class="bg-[#a52502] hover:bg-[#d43e15] text-white rounded-lg px-4 py-2 cursor-pointer"
+      >
+        Iniciar Sesión
+      </button>
+    </li>
+    <li >
+      <button
+        routerLink="/register"
+        class="bg-[#a52502] hover:bg-[#d43e15] text-white rounded-lg px-4 py-2 cursor-pointer"
+      >
+        Registrarse
+      </button>
+    </li>
+    <li class="mx-4 cursor-pointer">
+      <app-icon-account></app-icon-account>
+    </li>
+  </ul>
+</nav>

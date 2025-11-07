@@ -1,4 +1,4 @@
-#app {
+#home {
   display: grid;
   grid-template-areas: 'aside main';
   grid-template-columns: 275px 1fr;

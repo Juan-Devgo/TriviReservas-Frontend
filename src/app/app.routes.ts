@@ -3,7 +3,10 @@ import { Home } from './home/home';
 import { CreateLodging } from './create-lodging/create-lodging';
 import { Login } from './login/login';
 import { Register } from './register/register';
-import { Profile } from './profile/profile';
+import { UserProfile } from './user-profile/user-profile';
+import { HostProfile } from './host-profile/host-profile';
+import { UserProfileEdit } from './user-profile-edit/user-profile-edit';
+import { HostProfileEdit } from './host-profile-edit/host-profile-edit';
 import { LodgingPanel } from './lodging-panel/lodging-panel';
 import { HostPanel } from './host-panel/host-panel';
 import { PageNotFound } from './page-not-found/page-not-found';
@@ -13,7 +16,10 @@ export const routes: Routes = [
   { path: 'login', component: Login },
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'home', component: Home },
-  { path: 'profile', component: Profile },
+  { path: 'user-profile', component: UserProfile },
+  { path: 'host-profile', component: HostProfile },
+  { path: 'user-profile-edit', component: UserProfileEdit},
+  { path: 'host-profile-edit', component: HostProfileEdit},
   { path: 'host-panel', component: HostPanel },
   { path: 'create-lodging', component: CreateLodging },
   { path: 'lodging-panel', component: LodgingPanel },

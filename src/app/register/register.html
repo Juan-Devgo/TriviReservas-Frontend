@@ -1,18 +1,15 @@
 <main class="h-screen flex flex-col items-center justify-center">
+  <a routerLink="/home" class="absolute top-4 left-4 cursor-pointer">
+    <app-icon-arrow-back></app-icon-arrow-back> 
+  </a>
   <div class="flex flex-col">
     <a routerLink="/home" class="cursor-pointer">
-      <img alt="Trivireservas Logo" src="logo.webp" class="size-25 mx-auto" />
+      <img alt="Trivireservas Logo" src="logo.webp" class="size-25 mx-auto drag" />
     </a>
     <h1 class="max-w mx-auto text-xl">Trivireservas</h1>
   </div>
   <form class="flex flex-col gap-4 p-6 bg-white rounded-lg shadow-lg mt-4">
     <legend class="text-2xl max-w mx-auto">Crea una cuenta</legend>
-    <p>
-      ¿Ya tienes una cuenta?
-      <a routerLink="/login" class="underline text-cyan-600 hover:text-cyan-500 cursor-pointer"
-        >Inicia sesión aquí</a
-      >
-    </p>
     <p>Ingresa tu correo electrónico para registrarte en esta app</p>
     <fieldset class="flex flex-col">
       <input
@@ -43,8 +40,15 @@
       <button
         class="bg-[#a52502] hover:bg-[#d43e15] text-white rounded-lg px-4 py-2 cursor-pointer"
       >
-        Registrarse
+        Registro
       </button>
+      <br />
+      <p>
+        ¿Ya tienes una cuenta?
+        <a routerLink="/login" class="underline text-cyan-600 hover:text-cyan-500 cursor-pointer"
+          >Inicia sesión aquí</a
+        >
+      </p>
     </fieldset>
   </form>
 </main>

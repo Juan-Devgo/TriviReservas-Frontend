@@ -1,0 +1,33 @@
+<article
+  class="bg-white rounded-lg shadow-md overflow-hidden w-56 shrink-0 hover:shadow-lg transition-shadow duration-300"
+>
+  <img
+    [src]="imagen"
+    [alt]="nombre"
+    class="w-full h-36 object-cover"
+  />
+
+  <div class="p-3">
+    <h3 class="text-md font-semibold text-gray-800 truncate">
+      {{ nombre }}
+    </h3>
+
+    <p class="text-sm text-gray-600 truncate">
+      {{ anfitrion }}
+    </p>
+
+    @if (descripcion) {
+      <p class="text-xs text-gray-500 truncate mt-1">
+        {{ descripcion }}
+      </p>
+    }
+
+    @if (ubicacion) {
+      <p class="text-xs text-gray-400 mt-1">
+        📍 {{ ubicacion }}
+      </p>
+    }
+  </div>
+</article>
+
+

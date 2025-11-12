@@ -1,10 +1,15 @@
 <main class="h-screen flex flex-col items-center justify-center">
   <a routerLink="/home" class="absolute top-4 left-4 cursor-pointer">
-    <app-icon-arrow-back></app-icon-arrow-back> 
+    <app-icon-arrow-back></app-icon-arrow-back>
   </a>
   <div class="flex flex-col">
     <a routerLink="/home" class="cursor-pointer">
-      <img alt="Trivireservas Logo" src="logo.webp" class="size-25 mx-auto drag" />
+      <img
+        alt="Trivireservas Logo"
+        src="logo.webp"
+        class="size-25 mx-auto cursor-pointer"
+        routerLink="/home"
+      />
     </a>
     <h1 class="max-w mx-auto text-xl">Trivireservas</h1>
   </div>
@@ -43,12 +48,22 @@
         Registro
       </button>
       <br />
-      <p>
-        ¿Ya tienes una cuenta?
-        <a routerLink="/login" class="underline text-cyan-600 hover:text-cyan-500 cursor-pointer"
-          >Inicia sesión aquí</a
-        >
-      </p>
+      <div class="justify-center text-center text-sm text-gray-600 space-y-2">
+        <p>
+          ¿Ya tienes una cuenta?
+          <a routerLink="/login" class="underline text-cyan-600 hover:text-cyan-500 cursor-pointer"
+            >Inicia sesión aquí</a
+          >
+        </p>
+        <p>
+          ¿Olvidaste tu contraseña?<a
+            routerLink="/reset-password-request"
+            class="underline text-cyan-600 hover:text-cyan-500 cursor-pointer"
+          >
+            Restablecer aquí</a
+          >
+        </p>
+      </div>
     </fieldset>
   </form>
 </main>

@@ -1,0 +1,17 @@
+<section class="flex flex-col gap-3 p-4 bg-transparent h-full rounded-md">
+  <h2 class="text-lg text-white mb-2">Tus Reservas</h2>
+
+  <app-aside-button [label]="'Reservas actuales'" [route]="'/current-reservations'">
+    <app-icon-current-reservations class="w-6 h-6 text-white mr-2" />
+  </app-aside-button>
+
+  <app-aside-button [label]="'Reservas canceladas'" [route]="'/cancelled-reservations'">
+    <app-icon-cancelled-reservations class="w-6 h-6 text-white mr-2" />
+  </app-aside-button>
+
+  <app-aside-button [label]="'Reservas finalizadas'" [route]="'/finished-reservations'">
+    <app-icon-finished-reservations class="w-6 h-6 text-white mr-2" />
+  </app-aside-button>
+</section>
+
+

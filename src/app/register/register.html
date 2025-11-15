@@ -13,7 +13,10 @@
     </a>
     <h1 class="max-w mx-auto text-xl">Trivireservas</h1>
   </div>
-  <form class="flex flex-col gap-4 p-6 bg-white rounded-lg shadow-lg mt-4">
+  <form
+    [formGroup]="registerForm"
+    class="flex flex-col gap-4 p-6 bg-white rounded-lg shadow-lg mt-4"
+  >
     <legend class="text-2xl max-w mx-auto">Crea una cuenta</legend>
     <p>Ingresa tu correo electrónico para registrarte en esta app</p>
     <fieldset class="flex flex-col">
@@ -21,28 +24,34 @@
         type="text"
         name="name"
         placeholder="Nombre"
+        formControlName="name"
         class="placeholder:text-slate-400 rounded-md border border-slate-300 p-2"
       />
       <input
         type="email"
         name="email"
         placeholder="Email"
+        formControlName="email"
         class="placeholder:text-slate-400 rounded-md border border-slate-300 p-2 mt-2"
       />
       <input
-        type="text"
+        type="password"
         name="password"
         placeholder="Contraseña"
+        formControlName="password"
         class="placeholder:text-slate-400 rounded-md border border-slate-300 p-2 mt-2"
       />
       <input
-        type="text"
+        type="password"
         name="repeatPassword"
         placeholder="Repetir Contraseña"
+        formControlName="repeatPassword"
         class="placeholder:text-slate-400 rounded-md border border-slate-300 p-2 mt-2"
       />
       <br />
       <button
+        type="submit"
+        [disabled]="registerForm.invalid"
         class="bg-[#a52502] hover:bg-[#d43e15] text-white rounded-lg px-4 py-2 cursor-pointer"
       >
         Registro
@@ -67,3 +76,6 @@
     </fieldset>
   </form>
 </main>
+@if (registerForm.hasError('passwordsMismatch')) {
+<p>Las contraseñas no coinciden</p>
+}

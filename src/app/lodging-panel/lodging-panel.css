@@ -1,0 +1,21 @@
+/* Sombras suaves y animaciones sutiles */
+button {
+  transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+  transform: scale(1.03);
+}
+
+/* Suaviza bordes */
+input,
+select,
+textarea {
+  border-color: #d4d4d4;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #10b981;
+}

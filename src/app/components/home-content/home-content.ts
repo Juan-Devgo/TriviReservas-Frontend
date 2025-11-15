@@ -10,45 +10,49 @@ import { LodgingCard } from '../lodging-card/lodging-card';
   styleUrls: ['./home-content.css'],
 })
 export class HomeContent {
+
   popularLodgings = [
     {
-      nombre: 'Cabaña del Lago',
-      anfitrion: 'Ana Rodríguez',
-      descripcion: 'Hermosa vista al lago y chimenea incluida.',
-      imagen: 'assets/cabana-lago.jpg',
+      nombre: 'Cabaña en la montaña',
+      anfitrion: 'Ana Pérez',
+      descripcion: 'Hermosa cabaña con vistas a las montañas.',
+      imagen: 'https://placehold.co/300x200?text=Cabaña+1'
     },
     {
-      nombre: 'Casa de Montaña',
-      anfitrion: 'Pedro Torres',
-      descripcion: 'Cerca del parque y rodeada de naturaleza.',
-      imagen: 'assets/casa-montana.jpg',
+      nombre: 'Apartamento en la ciudad',
+      anfitrion: 'Carlos López',
+      descripcion: 'Cómodo apartamento en el centro de la ciudad.',
+      imagen: 'https://placehold.co/300x200?text=Apartamento+1'
     },
     {
-      nombre: 'Loft Urbano',
+      nombre: 'Villa frente al mar',
       anfitrion: 'María Gómez',
-      descripcion: 'Moderno loft en el corazón de la ciudad.',
-      imagen: 'assets/loft-urbano.jpg',
-    },
+      descripcion: 'Relájate en esta villa con vista al mar.',
+      imagen: 'https://placehold.co/300x200?text=Villa+1'
+    }
   ];
+
 
   discoverLodgings = [
     {
-      nombre: 'Finca Verde',
-      anfitrion: 'Carlos Ruiz',
-      ubicacion: 'Antioquia, Colombia',
-      imagen: 'assets/finca-verde.jpg',
+      nombre: 'Hostal acogedor',
+      anfitrion: 'Pedro Martínez',
+      ubicacion: 'Barrio histórico',
+      imagen: 'https://placehold.co/300x200?text=Hostal+1'
     },
     {
-      nombre: 'Apartamento Sol',
-      anfitrion: 'Laura Restrepo',
-      ubicacion: 'Medellín, Colombia',
-      imagen: 'assets/apartamento-sol.jpg',
+      nombre: 'Loft moderno',
+      anfitrion: 'Lucía Fernández',
+      ubicacion: 'Zona financiera',
+      imagen: 'https://placehold.co/300x200?text=Loft+1'
     },
     {
-      nombre: 'Cabaña Azul',
-      anfitrion: 'Jorge Pérez',
-      ubicacion: 'Boyacá, Colombia',
-      imagen: 'assets/cabana-azul.jpg',
-    },
+      nombre: 'Casa de campo',
+      anfitrion: 'Jorge Ramírez',
+      ubicacion: 'Valle verde',
+      imagen: 'https://placehold.co/300x200?text=Casa+1'
+    }
   ];
+
 }
+

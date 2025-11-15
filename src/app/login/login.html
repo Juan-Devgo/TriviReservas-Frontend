@@ -11,30 +11,60 @@
     />
     <h1 class="max-w mx-auto text-xl">Trivireservas</h1>
   </div>
-  <form class="flex flex-col gap-4 p-6 bg-white rounded-lg shadow-md mt-4">
+  <form
+    class="flex flex-col gap-4 p-6 bg-white rounded-lg shadow-md mt-4"
+    [formGroup]="loginForm"
+    (submit)="handleSubmit()"
+  >
     <legend class="text-2xl max-w mx-auto">Inicia Sesión</legend>
     <p>Ingresa tu correo electrónico o teléfono para iniciar sesión en esta app</p>
     <fieldset class="flex flex-col">
+      <div>
+        <select
+          formControlName="mode"
+          class="w-full border rounded-lg px-3 py-2 mt-1 shadow-sm focus:ring-2 focus:outline-none"
+        >
+          <option value="">Selecciona un Modo</option>
+          <option value="email">Email</option>
+          <option value="phone">Teléfono</option>
+        </select>
+      </div>
+
+      <br />
+
+      @if (mode.value === 'phone') {
       <input
         type="text"
         name="phone"
         placeholder="Teléfono"
+        formControlName="phone"
         class="placeholder:text-slate-400 rounded-md border border-slate-300 p-2"
       />
+      @if (phone.invalid && phone.touched && !isModeValid()) {
+      <p>El número de teléfono debe tener 10 dígitos.</p>
+      } } @else if (mode.value === 'email') {
       <input
         type="email"
         name="email"
         placeholder="Email"
+        formControlName="email"
         class="placeholder:text-slate-400 rounded-md border border-slate-300 p-2 mt-2"
       />
+      }
+
       <input
-        type="text"
+        type="password"
         name="password"
         placeholder="Contraseña"
+        formControlName="password"
         class="placeholder:text-slate-400 rounded-md border border-slate-300 p-2 mt-2"
       />
+
       <br />
+
       <button
+        type="submit"
+        [disabled]="loginForm.invalid || !isModeValid()"
         class="bg-[#a52502] hover:bg-[#d43e15] text-white rounded-lg px-4 py-2 cursor-pointer"
       >
         Inicio Sesión

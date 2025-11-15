@@ -10,4 +10,4 @@ import { DiscoverAsideHome } from "../components/discover-aside-home/discover-as
   templateUrl: './home.html',
   styleUrl: './home.css',
 })
-export class Home {}
+export class Home { }

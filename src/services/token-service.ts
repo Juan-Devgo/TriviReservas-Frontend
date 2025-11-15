@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-//:D
+
 const TOKEN_KEY = 'AuthToken';
 
 @Injectable({

@@ -1,1 +1,176 @@
-<p>lodging-panel works!</p>
+<div class="p-6 max-w-5xl mx-auto space-y-8">
+
+  <div class="flex justify-between items-center">
+    <h2 class="text-2xl font-bold text-gray-800">
+      {{ alojamiento.nombre }}
+    </h2>
+
+    <button
+      (click)="toggleEdicion()"
+      class="px-4 py-2 rounded-lg text-white"
+      [ngClass]="modoEdicion ? 'bg-red-500' : 'bg-emerald-600'">
+      {{ modoEdicion ? 'Cancelar' : 'Editar' }}
+    </button>
+  </div>
+
+  <div class="relative">
+    <img
+      [src]="alojamiento.imagenPrincipal || 'https://placehold.co/600x300?text=Sin+Imagen'"
+      class="w-full rounded-xl shadow-md object-cover h-64"
+    />
+
+    <div [class.hidden]="!modoEdicion" class="absolute top-4 right-4">
+      <label class="cursor-pointer bg-white px-3 py-1 rounded shadow text-sm">
+        Cambiar imagen
+        <input type="file" class="hidden" (change)="cambiarImagenPrincipal($event)" />
+      </label>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+    <div class="space-y-4">
+
+      <div>
+        <label class="text-sm font-semibold text-gray-700">Nombre</label>
+        <input
+          type="text"
+          [(ngModel)]="alojamiento.nombre"
+          [disabled]="!modoEdicion"
+          class="w-full border rounded-lg px-3 py-2 shadow-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+        />
+      </div>
+
+      <div>
+        <label class="text-sm font-semibold text-gray-700">Precio por noche</label>
+        <input
+          type="number"
+          [(ngModel)]="alojamiento.precio"
+          [disabled]="!modoEdicion"
+          class="w-full border rounded-lg px-3 py-2 shadow-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+        />
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="text-sm font-semibold text-gray-700">Check-in</label>
+          <input
+            type="date"
+            [(ngModel)]="alojamiento.checkIn"
+            [disabled]="!modoEdicion"
+            class="w-full border rounded-lg px-3 py-2 shadow-sm focus:ring-2 focus:ring-emerald-500"
+          />
+        </div>
+
+        <div>
+          <label class="text-sm font-semibold text-gray-700">Check-out</label>
+          <input
+            type="date"
+            [(ngModel)]="alojamiento.checkOut"
+            [disabled]="!modoEdicion"
+            class="w-full border rounded-lg px-3 py-2 shadow-sm focus:ring-2 focus:ring-emerald-500"
+          />
+        </div>
+      </div>
+
+      <!-- Huespedes -->
+      <div>
+        <label class="text-sm font-semibold text-gray-700">Huéspedes</label>
+        <select
+          [(ngModel)]="alojamiento.huespedes"
+          [disabled]="!modoEdicion"
+          class="w-full border rounded-lg px-3 py-2 shadow-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+        >
+          <option *ngFor="let h of huespedes" [value]="h">
+            {{ h }}
+          </option>
+        </select>
+      </div>
+
+    </div>
+
+    <div class="space-y-4">
+
+      <div>
+        <label class="text-sm font-semibold text-gray-700">Generalidades</label>
+        <textarea
+          [(ngModel)]="alojamiento.generalidades"
+          [disabled]="!modoEdicion"
+          rows="5"
+          class="w-full border rounded-lg px-3 py-2 shadow-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"
+        ></textarea>
+      </div>
+
+      <div>
+        <label class="text-sm font-semibold text-gray-700">Ubicación</label>
+        <div id="map" class="w-full h-64 rounded-xl border mt-2"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-xl font-semibold text-gray-800 mb-3">Galería</h3>
+
+    <div class="flex flex-wrap gap-4">
+      <div
+        *ngFor="let img of alojamiento.galeria"
+        class="relative w-40 h-28 rounded-xl overflow-hidden shadow"
+      >
+        <img [src]="img" class="object-cover w-full h-full" />
+        <button
+          (click)="eliminarImagenGaleria(img)"
+          [class.hidden]="!modoEdicion"
+          class="absolute top-1 right-1 bg-red-500 text-white rounded-full w-7 h-7 flex items-center justify-center shadow"
+        >
+          ✕
+        </button>
+      </div>
+
+      <label
+        [class.hidden]="!modoEdicion"
+        class="cursor-pointer w-40 h-28 flex items-center justify-center border rounded-xl text-gray-500 bg-gray-100"
+      >
+        +
+        <input type="file" multiple class="hidden" (change)="agregarImagenGaleria($event)" />
+      </label>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="text-xl font-semibold text-gray-800 mb-3">Comentarios</h3>
+
+    <div class="space-y-4">
+      <div
+        *ngFor="let c of comentarios"
+        class="flex items-start gap-4 border-b pb-4"
+      >
+        <img [src]="c.imagen" class="w-12 h-12 rounded-full object-cover" />
+
+        <div class="flex-1">
+          <p class="font-semibold">{{ c.nombre }}</p>
+          <p class="text-gray-700">{{ c.texto }}</p>
+        </div>
+
+        <button
+          (click)="eliminarComentario(c)"
+          [class.hidden]="!modoEdicion"
+          class="text-red-600 font-bold text-xl"
+        >
+          ✕
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex justify-end">
+    <button
+      (click)="guardarCambios()"
+      [class.hidden]="!modoEdicion"
+      class="px-6 py-3 bg-emerald-600 text-white rounded-lg shadow hover:bg-emerald-700"
+    >
+      Guardar cambios
+    </button>
+  </div>
+
+</div>

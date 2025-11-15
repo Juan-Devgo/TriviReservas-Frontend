@@ -13,6 +13,6 @@ export class AuthService {
   constructor(private http: HttpClient) { }
 
   public login(loginDTO: LoginDTO): Observable<ResponseDTO> {
-  return this.http.post<ResponseDTO>(`${this.authURL}/login`, loginDTO);
+    return this.http.post<ResponseDTO>(`${this.authURL}/login`, loginDTO);
   }
 }
